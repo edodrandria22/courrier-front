@@ -389,5 +389,27 @@ export const courrierService = {
       throw error;
     }
   },
+  updateHistoriqueLibelle: async (id: number, libelleId: number | null): Promise<Courrier> => {
+    try {
+      const fetchWithAuth = useFetchAuth();
+      const res = await fetchWithAuth(`/api/courriers/historiqueLibelle/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          idLibelle: libelleId,
+        }),
+      });
+      if (!res.ok) {
+        const json = await res.json();
+        throw new Error(json.error ?? json.message ?? 'Erreur lors de la mise à jour');
+      }
+      
+      const json = await res.json();
+      return json.data as Courrier;
+    } catch (error) {
+      logger.exception('courrierService.updateHistoriqueLibelle - Exception', error);
+      throw error;
+    }
+  },
 
 };

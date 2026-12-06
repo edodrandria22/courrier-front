@@ -7,62 +7,70 @@ import MobileSidebar from '@/features/messages/components/MobileSidebar'
 import Header from '@/features/messages/components/header'
 import { ThemePresetProvider } from '@/features/theme/components/ThemePresetProvider'
 import { useIsMobile } from '@/hooks/use-mobile'
-// 1. Importation du Provider (Ajustez le chemin si nécessaire)
-// import { UtilisateursProvider } from '@/features/utilisateurs/context/UtilisateursContext'
+import { LibellesProvider } from '@/context/LibelleContext'
 import { User } from '@/features/auth/types/login'
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const isMobile = useIsMobile()
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
 
-  const login = process.env.NEXT_PUBLIC_LOGIN_URL || '/login';
-  const router = useRouter();
-    useEffect(() => {
-      checkAuth()
-    }, [])
+  const login = process.env.NEXT_PUBLIC_LOGIN_URL || '/login'
+  const router = useRouter()
 
-    const checkAuth = async () => {
-      try {
-        const response = await fetch(`/api/auth/me`);
-        if (!response.ok) {
-          router.push(login)
-          return;
-        }
-        const data = await response.json();
-        setUser(data.user);
-      } catch (err) {
+  useEffect(() => {
+    checkAuth()
+  }, [])
+
+  const checkAuth = async () => {
+    try {
+      const response = await fetch(`/api/auth/me`)
+      if (!response.ok) {
         router.push(login)
+        return
       }
-      finally {
-        setLoading(false)
-      }
-    };
-
+      const data = await response.json()
+      setUser(data.user)
+    } catch (err) {
+      router.push(login)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <ThemePresetProvider>
-      {/* 2. On enveloppe le tout pour donner accès au contexte à tout le Dashboard */}
-      {/* <UtilisateursProvider> */}
+      <LibellesProvider
+        isAuthenticated={!loading && !!user}
+        userId={user?.id ?? null}
+      >
         <div className="flex h-screen bg-background">
-
           {/* Desktop sidebar */}
           {!isMobile && <Sidebar user={user} />}
 
           {/* Mobile sidebar (Sheet) */}
           {isMobile && (
-            <MobileSidebar user={user} open={sidebarOpen} onOpenChange={setSidebarOpen} />
+            <MobileSidebar
+              user={user}
+              open={sidebarOpen}
+              onOpenChange={setSidebarOpen}
+            />
           )}
 
           <div className="flex-1 flex flex-col overflow-hidden">
-            <Header user={user} loading={loading} onMenuToggle={() => setSidebarOpen(true)} showMenu={isMobile} />
+            <Header
+              user={user}
+              loading={loading}
+              onMenuToggle={() => setSidebarOpen(true)}
+              showMenu={isMobile}
+            />
             <main className="flex-1 overflow-auto">
-              {children} {/* Vos pages enfants auront aussi accès au contexte */}
+              {children}
             </main>
           </div>
         </div>
-      {/* </UtilisateursProvider> */}
+      </LibellesProvider>
     </ThemePresetProvider>
   )
 }

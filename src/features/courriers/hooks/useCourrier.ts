@@ -190,13 +190,28 @@ export const useCourrier = () => {
       setLoading(false)
     }
   }, []);
+  const updateHistoriqueLibelle = useCallback(async (id: number, libelleId: number | null): Promise<Courrier> => {
+    setLoading(true);
+    setError(null);
+    try {
+      const result = await courrierService.updateHistoriqueLibelle(id, libelleId);
+      return result;
+    } catch (err: unknown) {
+      logger.exception('useCourrier.updateHistorique', err);
+      const msg = err instanceof Error ? err.message : 'Erreur lors de la mise à jour';
+      setError(msg);
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   return {
     courriers,
     messages,
     loading,
     error,
-    fetchCourriers,
+    fetchCourriers, 
     fetchCourriersByUser,
     fetchMessages,
     createCourrier,
@@ -206,5 +221,6 @@ export const useCourrier = () => {
     updateCourrier,
     updateHistorique,
     getNbNonTraite,
+    updateHistoriqueLibelle,
   };
 };

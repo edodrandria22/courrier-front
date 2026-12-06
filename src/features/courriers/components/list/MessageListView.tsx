@@ -5,7 +5,8 @@ import {
   UserIcon, Mail, Phone, Calendar, Clock, FileText, Hash, Building,
   Edit2,
   Loader2,
-  Trash2
+  Trash2,
+  Tag
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -28,6 +29,7 @@ import { toast } from 'sonner'
 import { User } from '@/features/auth/types/login'
 import { ConfirmDialog } from '@/features/common/components/ui/ConfirmDialog'
 import { messageService } from '@/features/messages/services/messageService'
+import { useLibelles } from '@/context/LibelleContext'
 // ... (dans votre composant)
 interface Props {
   courrier: Courrier
@@ -45,9 +47,10 @@ interface Props {
   onTransferSuccess?: () => void
   onCloture: (id: number) => Promise<void>
   onDelete?: (id: number) => void
+  updateHistoriqueLibelle: (id: number, libelleId: number | null) => Promise<Courrier>
 }
 
-export const MessageListView = ({ courrier, messages, loading, error, currentUser, onSelect, onBack, isRecherche = false, updateHistorique, hasMoreMessages, onLoadMore, loadingMore, onTransferSuccess, onCloture, onDelete }: Props) => {
+export const MessageListView = ({ courrier, messages, loading, error, currentUser, onSelect, onBack, isRecherche = false, updateHistorique, hasMoreMessages, onLoadMore, loadingMore, onTransferSuccess, onCloture, onDelete, updateHistoriqueLibelle }: Props) => {
   const { isMessageVisible, isLastRecipient,isLastMessage, isDestinataireOf } = useMessagePermissions(messages, currentUser?.id?.toString() || '');
 
   // var isDestinataire = false;
@@ -130,6 +133,37 @@ export const MessageListView = ({ courrier, messages, loading, error, currentUse
   const [isEditingObs, setIsEditingObs] = useState(false)
   const [obsValue, setObsValue] = useState(courrier.observation || '')
   const [isUpdatingObs, setIsUpdatingObs] = useState(false)
+
+  // Libellé du courrier
+  const { libelles, loading: loadingLibelles } = useLibelles()
+  const [isEditingLibelle, setIsEditingLibelle] = useState(false)
+  const [selectedLibelleId, setSelectedLibelleId] = useState<number | ''>(courrier.libelleId ?? '')
+  const [isUpdatingLibelle, setIsUpdatingLibelle] = useState(false)
+
+  const libelleName =
+    courrier.libelle ??
+    libelles.find((l) => l.id === courrier.libelleId)?.name ??
+    null
+
+  const handleUpdateLibelle = async () => {
+    if (!courrier.historiqueId || !updateHistoriqueLibelle) return
+    setIsUpdatingLibelle(true)
+    try {
+      const updated = await updateHistoriqueLibelle(
+        courrier.historiqueId,
+        selectedLibelleId === '' ? null : Number(selectedLibelleId)
+      )
+      courrier.libelleId = updated.libelleId ?? null
+      courrier.libelle = updated.libelle ?? null
+      setIsEditingLibelle(false)
+      toast.success('Libellé mis à jour avec succès')
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err)
+      toast.error(message)
+    } finally {
+      setIsUpdatingLibelle(false)
+    }
+  }
   
   // États pour le formulaire de marquage comme lu
   const [isShowingNumeroArrivee, setIsShowingNumeroArrivee] = useState(false)
@@ -583,7 +617,86 @@ export const MessageListView = ({ courrier, messages, loading, error, currentUse
                 )}
               </div>
             </div>
-            
+
+            {/* Libellé du courrier */}
+            <div className="flex items-start gap-2 border-t border-dashed pt-3 mt-2 group relative">
+              <Tag className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
+              <div className="w-full">
+                <div className="flex items-center justify-between">
+                  <span className="block font-medium text-[10px] text-muted-foreground/80 uppercase tracking-wider">
+                    Libellé
+                  </span>
+                  {!isEditingLibelle && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-6 px-2 text-xs absolute right-0 top-2"
+                      onClick={() => {
+                        setSelectedLibelleId(courrier.libelleId ?? '')
+                        setIsEditingLibelle(true)
+                      }}
+                    >
+                      Modifier
+                    </Button>
+                  )}
+                </div>
+
+                {isEditingLibelle ? (
+                  <div className="mt-2 flex flex-col gap-2">
+                    <select
+                      value={selectedLibelleId}
+                      onChange={(e) =>
+                        setSelectedLibelleId(e.target.value === '' ? '' : parseInt(e.target.value, 10))
+                      }
+                      disabled={isUpdatingLibelle || loadingLibelles}
+                      className="w-full px-3 py-2 text-sm bg-background border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50"
+                    >
+                      <option value="">Aucun libellé</option>
+                      {loadingLibelles ? (
+                        <option value="" disabled>Chargement...</option>
+                      ) : (
+                        libelles.map((libelle) => (
+                          <option key={libelle.id} value={libelle.id}>
+                            {libelle.name}
+                          </option>
+                        ))
+                      )}
+                    </select>
+                    <div className="flex justify-end gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-8 text-xs"
+                        onClick={() => setIsEditingLibelle(false)}
+                        disabled={isUpdatingLibelle}
+                      >
+                        Annuler
+                      </Button>
+                      <Button
+                        size="sm"
+                        style={{ color: '#ffffff' }}
+                        className="h-8 text-xs"
+                        onClick={handleUpdateLibelle}
+                        disabled={isUpdatingLibelle}
+                      >
+                        {isUpdatingLibelle ? 'Enregistrement...' : 'Enregistrer'}
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <span className="text-sm block mt-1">
+                    {libelleName ? (
+                      <Badge variant="secondary" className="text-xs font-medium">
+                        {libelleName}
+                      </Badge>
+                    ) : (
+                      <span className="text-muted-foreground italic text-xs">Aucun libellé</span>
+                    )}
+                  </span>
+                )}
+              </div>
+            </div>
+
             {isButtonLu && (
               <div className="flex flex-col gap-2">
                 {!isShowingNumeroArrivee ? (

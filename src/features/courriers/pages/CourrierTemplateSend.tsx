@@ -41,7 +41,8 @@ export const CourrierTemplateSend = ({ initialCourrier, isRecherche }: CourrierT
     setCourriers,
     setMessages,
     fetchCourriersByUserSend,
-    updateHistorique
+    updateHistorique,
+    updateHistoriqueLibelle
   } = useCourrier()
   
   const [step, setStep] = useState<Step>(
@@ -310,6 +311,7 @@ const handleLocalCloturation = useCallback(async (id: number) => {
           loadingMore={loading}
           onTransferSuccess={handleTransferSuccess}
           onCloture={handleLocalCloturation}
+          updateHistoriqueLibelle={updateHistoriqueLibelle}
         />
       </div>
     )

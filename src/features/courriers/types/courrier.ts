@@ -97,6 +97,8 @@ export interface Courrier {
   messageId?:string|null
   numeroExpediteur?: number;
   bordureau: string|null;
+  libelleId: number|null;
+  libelle: string|null;
 }
 
 export interface Statistique {

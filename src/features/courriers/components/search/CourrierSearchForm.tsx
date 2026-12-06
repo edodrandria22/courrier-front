@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useEntites } from '@/features/courriers/contexts/EntitesContext'
+import { useLibelles } from '@/context/LibelleContext'
 import { CourrierSearchCriteria } from '../../types/recherche'
 import { Button } from '@/components/ui/button'
 import { 
@@ -27,6 +28,7 @@ interface CourrierSearchFormProps {
 
 export const CourrierSearchForm = ({ onSearch, loading = false, reinitialiser, initialCriteria, onCancel, isListeVide = false }: CourrierSearchFormProps) => {
   const { entites, loading: loadingEntites } = useEntites()
+  const { libelles, loading: loadingLibelles } = useLibelles()
 
   // 1. Définir les valeurs vides par défaut
 const DEFAULT_CRITERIA: CourrierSearchCriteria = {
@@ -52,7 +54,8 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
     numeroExpediteur: undefined,
     numeroDestinataire: undefined,
     bordureau:'',
-    entiteId: undefined
+    entiteId: undefined,
+    libelleId: undefined
   }
 
   // 2. Fonction utilitaire pour assainir les critères reçus en props (remplace undefined par '')
@@ -79,7 +82,8 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
     numeroExpediteur: criteria?.numeroExpediteur,
     numeroDestinataire: criteria?.numeroDestinataire,
     bordureau: criteria?.bordureau ?? '',
-    entiteId: criteria?.entiteId
+    entiteId: criteria?.entiteId,
+    libelleId: criteria?.libelleId
   })
   const [criteria, setCriteria] = useState<CourrierSearchCriteria>(() => 
   sanitizeCriteria(initialCriteria)
@@ -104,6 +108,10 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
     // Convertir entiteId en nombre si c'est une string
     if (typeof filteredCriteria.entiteId === 'string') {
       filteredCriteria.entiteId = parseInt(filteredCriteria.entiteId, 10) as any
+    }
+    // Convertir libelleId en nombre si c'est une string
+    if (typeof filteredCriteria.libelleId === 'string') {
+      filteredCriteria.libelleId = parseInt(filteredCriteria.libelleId, 10) as any
     }
 
     onSearch(filteredCriteria)
@@ -268,6 +276,26 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
               disabled={false}
               isRecherche={true}
             />
+          </div>
+          <div>
+            <label className="block text-xs font-medium mb-1.5 text-foreground">Libellé</label>
+            <select
+              value={criteria.libelleId || ''}
+              onChange={(e) => handleInputChange('libelleId', e.target.value ? parseInt(e.target.value) : undefined)}
+              className="w-full px-3 py-2 text-sm bg-background border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50"
+              disabled={loadingLibelles}
+            >
+              <option value="">Tous</option>
+              {loadingLibelles ? (
+                <option value="" disabled>Chargement...</option>
+              ) : (
+                libelles.map((libelle) => (
+                  <option key={libelle.id} value={libelle.id}>
+                    {libelle.name}
+                  </option>
+                ))
+              )}
+            </select>
           </div>
         </div>
       </div>

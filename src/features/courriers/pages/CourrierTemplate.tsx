@@ -39,7 +39,8 @@ export const CourrierTemplate = ({ initialCourrier, isRecherche }: CourrierTempl
     setCourriers,
     setMessages,
     updateHistorique,
-    getNbNonTraite
+    getNbNonTraite,
+    updateHistoriqueLibelle,
   } = useCourrier();
   
   const [step, setStep] = useState<Step>(
@@ -361,6 +362,7 @@ const handleDeleteMessage = useCallback((deletedId: number) => {
           loadingMore={loading}
           onCloture={handleLocalCloturation}
           onDelete={handleDeleteMessage}
+          updateHistoriqueLibelle={updateHistoriqueLibelle}
         />
       </div>
     )

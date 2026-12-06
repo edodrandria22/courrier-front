@@ -24,5 +24,6 @@ export interface CourrierSearchCriteria {
   dateReceptionFin?: string;
   bordureau?: string;
   entiteId?: number;
+  libelleId?: number;
 }
 
