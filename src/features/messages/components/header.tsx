@@ -114,6 +114,12 @@ export default function Header({user,loading ,onMenuToggle, showMenu }: HeaderPr
                 <span>Numéro de départ</span>
               </DropdownMenuItem>
             )} */}
+            {user?.role=="Utilisateur" && (
+              <DropdownMenuItem className="cursor-pointer" onClick={() => router.push('/message/libelles')}>
+                <Hash className="w-4 h-4 mr-2" />
+                <span>Libellé</span>
+              </DropdownMenuItem>
+            )}
 
             <DropdownMenuItem
               className="cursor-pointer text-destructive focus:text-destructive"

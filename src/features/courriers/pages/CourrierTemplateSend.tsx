@@ -248,6 +248,25 @@ const handleLocalCloturation = useCallback(async (id: number) => {
   // 5. Ne pas oublier d'ajouter 'cloturer' dans le tableau des dépendances
 }, [cloturer, setCourriers]);
 
+const handleAttenteChange = useCallback((isAttenteAt: string | null) => {
+  const current = stepRef.current
+  const courant = current.level !== 'courriers' ? current.courrier : null
+  if (!courant) return
+
+  const matcher = (m: Courrier) =>
+    (courant.id != null && m.id === courant.id) ||
+    (courant.messageId != null && String(m.messageId) === String(courant.messageId))
+
+  setCourriers(prev => prev.map(m => matcher(m) ? { ...m, isAttenteAt } : m))
+  if (courant.messageId != null) {
+    setMessages(prev => prev.map(m => String(m.id) === String(courant.messageId) ? { ...m, isAttenteAt } : m))
+  }
+  setStep(prev => prev.level !== 'courriers'
+    ? { ...prev, courrier: { ...prev.courrier, isAttenteAt } }
+    : prev
+  )
+}, [setCourriers, setMessages]);
+
 // 2. Ajouter "async" devant les paramètres de la fonction
 // const handleCloturer = useCallback(async (id: number) => {
 //     try {
@@ -312,6 +331,7 @@ const handleLocalCloturation = useCallback(async (id: number) => {
           onTransferSuccess={handleTransferSuccess}
           onCloture={handleLocalCloturation}
           updateHistoriqueLibelle={updateHistoriqueLibelle}
+          onAttenteChange={handleAttenteChange}
         />
       </div>
     )
@@ -328,6 +348,7 @@ const handleLocalCloturation = useCallback(async (id: number) => {
           onBack={() => setStep({ level: 'messages', courrier: step.courrier })}
           onMessageRead={handleMessageRead}
           onCloture={handleLocalCloturation}
+          onAttenteChange={handleAttenteChange}
         />
       </div>
     </div>

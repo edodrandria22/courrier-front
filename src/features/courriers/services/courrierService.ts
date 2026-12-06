@@ -43,7 +43,7 @@ export const courrierService = {
     }
   },
 
-  getCourriersByUser: async (dateCursor?: string,isTraiterAt?: boolean|null, isRecu?: boolean|null): Promise<Courrier[]> => {
+  getCourriersByUser: async (dateCursor?: string,isTraiterAt?: boolean|null, isRecu?: boolean|null,isEnAttente?: boolean|null): Promise<Courrier[]> => {
     try {
       const fetchWithAuth = useFetchAuth();
       // 1. Construire l'URL avec le paramètre de recherche si la date est fournie
@@ -61,6 +61,10 @@ export const courrierService = {
 
       if (isRecu !== null && isRecu !== undefined) {
         params.set("isRecu", String(isRecu));
+      }
+      
+      if (isEnAttente !== null && isEnAttente !== undefined) {
+        params.set("isEnAttente", String(isEnAttente));
       }
 
     const url = `/api/courriers/getAllbyUser?${params.toString()}`;

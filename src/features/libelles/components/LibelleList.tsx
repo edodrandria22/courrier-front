@@ -1,6 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import { Libelle } from '@/features/libelles/types/libelle';
+import { ConfirmDialog } from '@/features/common/components/ui/ConfirmDialog';
 
 interface LibelleListProps {
   libelles: Libelle[];
@@ -15,16 +17,28 @@ export default function LibelleList({
   onEdit,
   onDelete,
 }: LibelleListProps) {
-  if (libelles.length === 0) {
-    return (
-      <p className="py-8 text-center text-sm text-muted-foreground bg-muted/50 rounded-2xl">
-        Aucun libellé trouvé. Créez-en un ci-dessus.
-      </p>
-    );
-  }
+  const [libelleToDelete, setLibelleToDelete] = useState<Libelle | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const confirmDelete = async () => {
+    if (!libelleToDelete) return;
+    setIsDeleting(true);
+    try {
+      await onDelete(libelleToDelete.id);
+      setLibelleToDelete(null);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
 
   return (
-    <ul className="divide-y divide-border border border-border rounded-2xl overflow-hidden bg-background/50">
+    <>
+      {libelles.length === 0 ? (
+        <p className="py-8 text-center text-sm text-muted-foreground bg-muted/50 rounded-2xl">
+          Aucun libellé trouvé. Créez-en un ci-dessus.
+        </p>
+      ) : (
+        <ul className="divide-y divide-border border border-border rounded-2xl overflow-hidden bg-background/50">
       {libelles.map((item) => {
         const isEditing = editingId === item.id;
         return (
@@ -53,11 +67,7 @@ export default function LibelleList({
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  if (confirm(`Supprimer le libellé "${item.name}" ?`)) {
-                    onDelete(item.id);
-                  }
-                }}
+                onClick={() => setLibelleToDelete(item)}
                 className="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider bg-destructive/10 text-destructive rounded-xl hover:bg-destructive/20 transition-colors"
               >
                 Supprimer
@@ -65,7 +75,24 @@ export default function LibelleList({
             </div>
           </li>
         );
-      })}
-    </ul>
+          })}
+        </ul>
+      )}
+
+      <ConfirmDialog
+        open={!!libelleToDelete}
+        title="Supprimer le libellé"
+        description={
+          libelleToDelete
+            ? `Êtes-vous sûr de vouloir supprimer le libellé "${libelleToDelete.name}" ? Cette action est irréversible.`
+            : ''
+        }
+        confirmLabel="Supprimer"
+        cancelLabel="Annuler"
+        isLoading={isDeleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setLibelleToDelete(null)}
+      />
+    </>
   );
 }

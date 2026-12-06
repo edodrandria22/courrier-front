@@ -1,5 +1,5 @@
 import { logger } from '@/lib/logger';
-import { MessageFolder } from '../types/message';
+import { MessageFolder, MessageItem } from '../types/message';
 import { useFetchAuth } from '@/hooks/useFetchAuth';
 
 export const messageService = {
@@ -149,5 +149,22 @@ export const messageService = {
       throw error;
     }
   },
+  marquerAttente: async(id: number): Promise<MessageItem> =>{
+    try{
+      const fetchWithAuth = useFetchAuth();
+      const res = await fetchWithAuth(`/api/messages/${id}/attente`, {
+        method: 'PATCH',
+      });
+      if (!res.ok) {
+        const json = await res.json();
+        throw new Error(json.error ?? json.message ?? 'Erreur lors du marquage');
+      }
+      const json = await res.json();
+      return (json.data ?? json) as MessageItem;
+    } catch (error) {
+      logger.exception('messageService.marquerAttente - Exception', error);
+      throw error;
+    }
+  }
 
 };

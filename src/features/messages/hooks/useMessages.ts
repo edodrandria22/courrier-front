@@ -111,6 +111,24 @@ export const useMessages = (folder: MessageFolder = 'inbox') => {
       setLoading(false);
     }
   }, []);
+  const marquerAttente = useCallback(async (id: number): Promise<MessageItem> => {
+    setLoading(true);
+    setError(null);
+    try {
+      const result = await messageService.marquerAttente(id);
+      if (result) {
+        setMessages(prev => prev.map(m => m.id === id ? { ...m, isAttenteAt: result.isAttenteAt } : m));
+      }
+      return result;
+    } catch (err: unknown) {
+      logger.exception('useMessages.marquerAttente', err);
+      const msg = err instanceof Error ? err.message : 'Erreur lors du marquage comme attente';
+      setError(msg);
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   return {
     messages,
@@ -122,5 +140,6 @@ export const useMessages = (folder: MessageFolder = 'inbox') => {
     marquerLu,
     marquerNonLu,
     recupererExterne,
+    marquerAttente,
   };
 };

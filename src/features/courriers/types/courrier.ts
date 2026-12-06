@@ -47,6 +47,7 @@ export interface MessageCourrier {
   id: number;
   createdAt: string;
   isReadAt: string | null;
+  isAttenteAt?: string | null;
   observation: string | null;
   dateValidation: string | null;
   bordureau: string| null;
@@ -94,6 +95,7 @@ export interface Courrier {
   observation?: string;
   detailPersonnes: Array<DetailPersonne>;
   isTraiterAt?: string|null ;
+  isAttenteAt?: string | null;
   messageId?:string|null
   numeroExpediteur?: number;
   bordureau: string|null;

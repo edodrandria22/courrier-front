@@ -1,5 +1,5 @@
 import { Courrier } from "@/features/courriers/types/courrier";
-import { User } from "@prisma/client";
+import { User } from "@/features/auth/types/login";
 
 export interface MessageItem {
   id: number | string;
@@ -9,6 +9,7 @@ export interface MessageItem {
   isReadAt?: string | null;
   observation?: string | null;
   dateValidation?: string | null;
+  isAttenteAt?: string| null;
 }
 
 export type MessageFolder = 'inbox' | 'sent' | 'received' | 'archive';

@@ -55,7 +55,9 @@ export const CourrierTemplate = ({ initialCourrier, isRecherche }: CourrierTempl
   const [hasMoreCourriers, setHasMoreCourriers] = useState(true);
   const [hasMoreMessages, setHasMoreMessages] = useState(true);
   const [isTraiterAt, setIsTraiterAt] = useState<boolean | null>(null);
+  
   const [isRecu, setIsRecu] = useState<boolean | null>(null);
+  const [isEnAttente, setIsEnAttente] = useState<boolean | null>(null);
   const stepRef = useRef(step);
   useEffect(() => { stepRef.current = step }, [step]);
 
@@ -77,7 +79,7 @@ export const CourrierTemplate = ({ initialCourrier, isRecherche }: CourrierTempl
     if (isRecherche) return;
 
     const initCourriers = async () => {
-      const data = await fetchCourriersByUser(undefined, isTraiterAt,isRecu);
+      const data = await fetchCourriersByUser(undefined, isTraiterAt,isRecu,isEnAttente);
       if (data && data.length < nbLimitCourrier) setHasMoreCourriers(false);
     };
     const nonTraiter = getNbNonTraite();
@@ -86,7 +88,7 @@ export const CourrierTemplate = ({ initialCourrier, isRecherche }: CourrierTempl
       setNbNonTraiteState(stat.nonTraite);
       setNbRecuState(stat.nonLu);
     });
-  }, [fetchCourriersByUser, isTraiterAt, isRecu, isRecherche]);
+  }, [fetchCourriersByUser, isTraiterAt, isRecu, isRecherche,isEnAttente]);
  
 
   const loadMoreCourriers = async () => {
@@ -100,7 +102,7 @@ export const CourrierTemplate = ({ initialCourrier, isRecherche }: CourrierTempl
       lastDate = courriers[courriers.length-1]?.isReadAt || undefined;
     }
     if (!lastDate) return;
-      const newItems = await fetchCourriersByUser(lastDate,isTraiterAt,isRecu);
+      const newItems = await fetchCourriersByUser(lastDate,isTraiterAt,isRecu,isEnAttente);
       if (!newItems || newItems.length < nbLimitCourrier) setHasMoreCourriers(false);
     
   };
@@ -292,6 +294,25 @@ const handleDeleteMessage = useCallback((deletedId: number) => {
   setMessages(prev => prev.filter(m => m.id !== deletedId))
 }, []);
 
+const handleAttenteChange = useCallback((isAttenteAt: string | null) => {
+  const current = stepRef.current
+  const courant = current.level !== 'courriers' ? current.courrier : null
+  if (!courant) return
+
+  const matcher = (m: Courrier) =>
+    (courant.id != null && m.id === courant.id) ||
+    (courant.messageId != null && String(m.messageId) === String(courant.messageId))
+
+  setCourriers(prev => prev.map(m => matcher(m) ? { ...m, isAttenteAt } : m))
+  if (courant.messageId != null) {
+    setMessages(prev => prev.map(m => String(m.id) === String(courant.messageId) ? { ...m, isAttenteAt } : m))
+  }
+  setStep(prev => prev.level !== 'courriers'
+    ? { ...prev, courrier: { ...prev.courrier, isAttenteAt } }
+    : prev
+  )
+}, [setCourriers, setMessages]);
+
 // 2. Ajouter "async" devant les paramètres de la fonction
 // const handleCloturer = useCallback(async (id: number) => {
 //     try {
@@ -339,6 +360,8 @@ const handleDeleteMessage = useCallback((deletedId: number) => {
           hasMoreCourriers={hasMoreCourriers}
           onLoadMore={loadMoreCourriers}
           loadingMore={loading}
+          isEnAttente={isEnAttente}
+          setIsEnAttente={setIsEnAttente}
         />
       </div>
     )
@@ -363,6 +386,7 @@ const handleDeleteMessage = useCallback((deletedId: number) => {
           onCloture={handleLocalCloturation}
           onDelete={handleDeleteMessage}
           updateHistoriqueLibelle={updateHistoriqueLibelle}
+          onAttenteChange={handleAttenteChange}
         />
       </div>
     )
@@ -380,6 +404,7 @@ const handleDeleteMessage = useCallback((deletedId: number) => {
           onMessageRead={handleMessageRead}
           onCloture={handleLocalCloturation}
           onTransferSuccess={handleTransferSuccess}
+          onAttenteChange={handleAttenteChange}
         />
       </div>
     </div>

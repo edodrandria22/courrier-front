@@ -2,7 +2,7 @@
 
 import { 
   ArrowLeft, ArrowRight, Paperclip, CheckCircle2, MapPin, 
-  MessageSquare, User, Lock, Loader2 
+  MessageSquare, User, Lock, Loader2, Pause, Play
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -27,6 +27,7 @@ interface Props {
   onMessageRead?: (id: number) => void
   onCloture: (id: number) => Promise<void>
   onTransferSuccess?: () => void
+  onAttenteChange?: (isAttenteAt: string | null) => void
 }
 
 const formatDate = (iso: string) =>
@@ -39,11 +40,11 @@ const initials = (nom: string, prenom?: string) => {
   return res || '?';
 };
 
-export const MessageDetailView = ({ courrier, message, messages, currentUserId, onBack, onMessageRead, onCloture, onTransferSuccess }: Props) => {
+export const MessageDetailView = ({ courrier, message, messages, currentUserId, onBack, onMessageRead, onCloture, onTransferSuccess, onAttenteChange }: Props) => {
   const { canTransfer, isLastMessage, isDestinataireOf } = useMessagePermissions(messages, currentUserId);
   const isDestinataire = isDestinataireOf(message);
   // const { marquerLu, marquerNonLu, loading } = useMessages();
-  const { loading , recupererExterne} = useMessages();
+  const { loading , recupererExterne, marquerAttente } = useMessages();
   // const hasMarkedRef = useRef(false);
   const isConfidentiel = courrier.isConfidentiel; // Vérification de la confidentialité
   const router = useRouter();
@@ -61,6 +62,33 @@ export const MessageDetailView = ({ courrier, message, messages, currentUserId, 
   const [loadingCloturer, setLoadingCloturer] = useState(false);
   const [loadingRecuperer, setLoadingRecuperer] = useState(false);
   const [recupererSuccess, setRecupererSuccess] = useState(false);
+
+  // Attente du message
+  const [attenteOverride, setAttenteOverride] = useState<string | null | undefined>(undefined)
+  const [loadingAttente, setLoadingAttente] = useState(false)
+  const [attenteDialogOpen, setAttenteDialogOpen] = useState(false)
+  const isEnAttente =
+    attenteOverride !== undefined ? !!attenteOverride : !!message.isAttenteAt
+
+  const toggleAttente = async () => {
+    if (!message.id) return
+    setLoadingAttente(true)
+    try {
+      const result = await marquerAttente(Number(message.id))
+      const attenteAt = result.isAttenteAt !== undefined
+        ? result.isAttenteAt
+        : isEnAttente ? null : new Date().toISOString()
+      setAttenteOverride(attenteAt)
+      message.isAttenteAt = attenteAt
+      onAttenteChange?.(attenteAt)
+      toast.success(attenteAt ? 'Courrier mis en attente' : 'Attente annulée')
+    } catch (err) {
+      const errMsg = err instanceof Error ? err.message : String(err)
+      toast.error(errMsg)
+    } finally {
+      setLoadingAttente(false)
+    }
+  }
 
   const recupererExterneCourrier = async () => {
     if (!message.id) return;
@@ -147,6 +175,12 @@ export const MessageDetailView = ({ courrier, message, messages, currentUserId, 
               {message.isReadAt && (
                 <Badge variant="outline" className="text-[10px] px-2 py-0 h-5 bg-emerald-500/10 text-emerald-400 border-emerald-500/20 flex items-center">
                   <CheckCircle2 className="w-3 h-3 mr-1" /> Arrivée
+                </Badge>
+              )}
+
+              {isEnAttente && (
+                <Badge variant="outline" className="text-[10px] px-2 py-0 h-5 bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-900/40 dark:text-amber-300 dark:border-amber-700 flex items-center gap-1">
+                  <Pause className="w-2.5 h-2.5" /> En attente
                 </Badge>
               )}
 
@@ -296,26 +330,51 @@ export const MessageDetailView = ({ courrier, message, messages, currentUserId, 
           
           {canTransfer && isLastMessage(message) && !courrier.cloturePar && message.isReadAt && (
             <>
-              <TransfererDialog messageId={message.id} onSuccess={onSuccessTransfere} />
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => setUserToDelete("String")}
-                disabled={loadingCloturer}
-                className="text-xs border-amber-500/30 text-amber-600 hover:bg-amber-500/10 gap-1.5"
-              >
-                {loadingCloturer ? (
-                  <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    Clôture en cours...
-                  </>
-                ) : (
-                  <>
-                    <Lock className="w-3.5 h-3.5" />
-                    Clôturer
-                  </>
+                onClick={() => setAttenteDialogOpen(true)}
+                disabled={loadingAttente}
+                className={cn(
+                  "text-xs gap-1.5",
+                  isEnAttente
+                    ? "border-amber-500/40 text-amber-600 hover:bg-amber-500/10 dark:text-amber-400"
+                    : "border-slate-400/30 text-slate-600 hover:bg-slate-500/10 dark:text-slate-400"
                 )}
+              >
+                {loadingAttente ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : isEnAttente ? (
+                  <Play className="w-3.5 h-3.5" />
+                ) : (
+                  <Pause className="w-3.5 h-3.5" />
+                )}
+                {isEnAttente ? 'Annuler attente' : 'Mettre en attente'}
               </Button>
+              {!isEnAttente && (
+                <>
+                  <TransfererDialog messageId={message.id} onSuccess={onSuccessTransfere} />
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setUserToDelete("String")}
+                    disabled={loadingCloturer}
+                    className="text-xs border-amber-500/30 text-amber-600 hover:bg-amber-500/10 gap-1.5"
+                  >
+                    {loadingCloturer ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        Clôture en cours...
+                      </>
+                    ) : (
+                      <>
+                        <Lock className="w-3.5 h-3.5" />
+                        Clôturer
+                      </>
+                    )}
+                  </Button>
+                </>
+              )}
               <ConfirmDialog
                   open={!!userToDelete}
                   title="Cloturation du courrier"
@@ -330,6 +389,23 @@ export const MessageDetailView = ({ courrier, message, messages, currentUserId, 
                   onConfirm={cloturer}
                   onCancel={() => setUserToDelete(null)}
                 />
+              <ConfirmDialog
+                open={attenteDialogOpen}
+                title={isEnAttente ? "Annuler l'attente" : 'Mettre en attente'}
+                description={
+                  isEnAttente
+                    ? "Êtes-vous sûr de vouloir annuler l'attente de ce courrier ?"
+                    : "Êtes-vous sûr de vouloir mettre ce courrier en attente ?"
+                }
+                confirmLabel={isEnAttente ? 'Oui, annuler' : 'Oui, mettre en attente'}
+                cancelLabel="Non"
+                isLoading={loadingAttente}
+                onConfirm={async () => {
+                  await toggleAttente()
+                  setAttenteDialogOpen(false)
+                }}
+                onCancel={() => setAttenteDialogOpen(false)}
+              />
             </>
           )}
         </div>

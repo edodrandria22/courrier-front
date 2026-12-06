@@ -49,7 +49,7 @@ export default function LibelleForm({
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Ex: Marie"
+            placeholder="Entrer le nom du libellé"
             required
             disabled={loading}
             className="w-full bg-muted/50 border-2 border-transparent focus:border-primary/20 focus:bg-background rounded-2xl px-5 py-4 text-sm transition-all duration-300 outline-none"

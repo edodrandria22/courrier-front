@@ -18,7 +18,9 @@ import {
 
   Package,
 
-  Trash2
+  Trash2,
+
+  Pause
 
 } from 'lucide-react'
 
@@ -97,6 +99,8 @@ interface Props {
 
   isRerchercheReferenceUnique?: boolean,
   user? : UserClass|null
+  isEnAttente?: boolean | null
+  setIsEnAttente?: (isEnAttente: boolean | null) => void
 
 }
 
@@ -132,7 +136,7 @@ const STATUT_CONFIG: Record<string, { label: string; icon: React.ElementType; cl
 
 
 
-export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit, onDelete, isUpdate = false, isTraiterAt, setIsTraiterAt, setHasMoreCourriers, nbNonTraite, isRecu, setIsRecu, nbIsRecu, hasMoreCourriers, onLoadMore, loadingMore, isRerchercheReferenceUnique = false, user }: Props) => {
+export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit, onDelete, isUpdate = false, isTraiterAt, setIsTraiterAt, setHasMoreCourriers, nbNonTraite, isRecu, setIsRecu, nbIsRecu, hasMoreCourriers, onLoadMore, loadingMore, isRerchercheReferenceUnique = false, user, isEnAttente, setIsEnAttente }: Props) => {
 
   const [query, setQuery] = useState('')
 
@@ -413,7 +417,7 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
                 type="button"
 
-                onClick={() => { setIsTraiterAt(null); setIsRecu?.(null); setHasMoreCourriers?.(true); }}
+                onClick={() => { setIsTraiterAt(null); setIsRecu?.(null); setIsEnAttente?.(null); setHasMoreCourriers?.(true); }}
 
                 className={cn(
 
@@ -437,7 +441,7 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
                 type="button"
 
-                onClick={() => { setIsTraiterAt(null); setIsRecu?.(true); setHasMoreCourriers?.(true); }}
+                onClick={() => { setIsTraiterAt(null); setIsRecu?.(true); setIsEnAttente?.(null); setHasMoreCourriers?.(true); }}
 
                 className={cn(
 
@@ -461,7 +465,7 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
                 type="button"
 
-                onClick={() => { setIsTraiterAt(true); setIsRecu?.(null); setHasMoreCourriers?.(true); }}
+                onClick={() => { setIsTraiterAt(true); setIsRecu?.(null); setIsEnAttente?.(null); setHasMoreCourriers?.(true); }}
 
                 className={cn(
 
@@ -487,13 +491,13 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
                 type="button"
 
-                onClick={() => { setIsTraiterAt(false); setIsRecu?.(true); setHasMoreCourriers?.(true); }}
+                onClick={() => { setIsTraiterAt(false); setIsRecu?.(true); setIsEnAttente?.(false); setHasMoreCourriers?.(true); }}
 
                 className={cn(
 
                   "px-2.5 py-1 rounded-md text-xs font-medium transition-all flex items-center gap-1.5",
 
-                  isTraiterAt === false && isRecu === true
+                  isTraiterAt === false && isRecu === true && isEnAttente === false
 
                     ? "bg-background text-foreground font-semibold shadow-sm border border-border/50"
 
@@ -515,13 +519,13 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
                   type="button"
 
-                  onClick={() => {setIsTraiterAt(false); setIsRecu(false); setHasMoreCourriers?.(true); }}
+                  onClick={() => {setIsTraiterAt(false); setIsRecu(false); setIsEnAttente?.(false); setHasMoreCourriers?.(true); }}
 
                   className={cn(
 
                     "px-2.5 py-1 rounded-md text-xs font-medium transition-all flex items-center gap-1.5",
 
-                    isRecu === false && isTraiterAt === false
+                    isRecu === false && isTraiterAt === false && isEnAttente === false
 
                       ? "bg-background text-foreground font-semibold shadow-sm border border-border/50"
 
@@ -537,6 +541,22 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
                 </button>
 
+              )}
+              
+              {isEnAttente !== undefined && setIsEnAttente && (
+                <button
+                  type="button"
+                  onClick={() => {setIsTraiterAt(false); setIsEnAttente(true); setHasMoreCourriers?.(true); }}
+                  className={cn(
+                    "px-2.5 py-1 rounded-md text-xs font-medium transition-all flex items-center gap-1.5",
+                    isEnAttente === true && isTraiterAt === false 
+                      ? "bg-background text-foreground font-semibold shadow-sm border border-border/50"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  <Clock className="w-3.5 h-3.5" />
+                  En attente
+                </button>
               )}
 
             </div>
@@ -926,6 +946,14 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
                         {isConfidentiel && (
 
                           <Lock className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+
+                        )}
+
+
+
+                        {courrier.isAttenteAt && (
+
+                          <Pause className="w-3.5 h-3.5 text-amber-500 shrink-0" />
 
                         )}
 
