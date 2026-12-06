@@ -13,7 +13,7 @@ export interface CourrierSearchCriteria {
   numero?: number;
   dateDebut?: string;
   dateFin?: string;
-  statut?: 'en_cours' | 'finalise' | 'attente';
+  statut?: 'en_cours' | 'finalise' | 'en_attente';
   date?: string; // Pour la pagination (dans le DTO)
   isConfidentiel?: boolean;
   numeroExpediteur?: number;
