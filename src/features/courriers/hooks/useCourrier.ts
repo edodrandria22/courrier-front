@@ -184,7 +184,7 @@ export const useCourrier = () => {
     } catch (err) {
       const errorMsg = err instanceof Error ? err.message : 'Erreur lors de la recuperation non lu'
       setError(errorMsg)
-      return { nonTraite: 0 , nonLu : 0};
+      return { nonTraite: 0 , nonLu : 0 , attente};
 
     } finally {
       setLoading(false)

@@ -50,6 +50,7 @@ export const CourrierTemplate = ({ initialCourrier, isRecherche }: CourrierTempl
   );
   const [nbNonTraiteState, setNbNonTraiteState] = useState(0);
   const [nbRecuState,setNbRecuState] = useState(0);
+  const [nbAttenteState, setNbAttenteState] = useState(0);
   
   // États de pagination distincts
   const [hasMoreCourriers, setHasMoreCourriers] = useState(true);
@@ -87,6 +88,7 @@ export const CourrierTemplate = ({ initialCourrier, isRecherche }: CourrierTempl
     nonTraiter.then(stat => {
       setNbNonTraiteState(stat.nonTraite);
       setNbRecuState(stat.nonLu);
+      setNbAttenteState(stat.attente);
     });
   }, [fetchCourriersByUser, isTraiterAt, isRecu, isRecherche,isEnAttente]);
  
@@ -362,6 +364,7 @@ const handleAttenteChange = useCallback((isAttenteAt: string | null) => {
           loadingMore={loading}
           isEnAttente={isEnAttente}
           setIsEnAttente={setIsEnAttente}
+          nbAttente={nbAttenteState}
         />
       </div>
     )

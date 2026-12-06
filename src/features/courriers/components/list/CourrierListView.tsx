@@ -100,7 +100,8 @@ interface Props {
   isRerchercheReferenceUnique?: boolean,
   user? : UserClass|null
   isEnAttente?: boolean | null
-  setIsEnAttente?: (isEnAttente: boolean | null) => void
+  setIsEnAttente?: (isEnAttente: boolean | null) => void,
+  nbAttente?: number
 
 }
 
@@ -136,7 +137,7 @@ const STATUT_CONFIG: Record<string, { label: string; icon: React.ElementType; cl
 
 
 
-export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit, onDelete, isUpdate = false, isTraiterAt, setIsTraiterAt, setHasMoreCourriers, nbNonTraite, isRecu, setIsRecu, nbIsRecu, hasMoreCourriers, onLoadMore, loadingMore, isRerchercheReferenceUnique = false, user, isEnAttente, setIsEnAttente }: Props) => {
+export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit, onDelete, isUpdate = false, isTraiterAt, setIsTraiterAt, setHasMoreCourriers, nbNonTraite, isRecu, setIsRecu, nbIsRecu, hasMoreCourriers, onLoadMore, loadingMore, isRerchercheReferenceUnique = false, user, isEnAttente, setIsEnAttente, nbAttente }: Props) => {
 
   const [query, setQuery] = useState('')
 
@@ -437,7 +438,7 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
               </button>
 
-              <button
+              {/* <button
 
                 type="button"
 
@@ -459,7 +460,7 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
                 Arrivée
 
-              </button>
+              </button> */}
 
               <button
 
@@ -486,6 +487,22 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
                 Traiter
 
               </button>
+
+              {isEnAttente !== undefined && setIsEnAttente && (
+                <button
+                  type="button"
+                  onClick={() => {setIsTraiterAt(false); setIsEnAttente(true); setHasMoreCourriers?.(true); }}
+                  className={cn(
+                    "px-2.5 py-1 rounded-md text-xs font-medium transition-all flex items-center gap-1.5",
+                    isEnAttente === true && isTraiterAt === false 
+                      ? "bg-background text-foreground font-semibold shadow-sm border border-border/50"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  <Clock className="w-3.5 h-3.5" />
+                  En attente {nbAttente !== undefined && nbAttente > 0 && <span className="text-orange-600 dark:text-orange-400">({nbAttente})</span>}
+                </button>
+              )}
 
               <button
 
@@ -541,22 +558,6 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
                 </button>
 
-              )}
-              
-              {isEnAttente !== undefined && setIsEnAttente && (
-                <button
-                  type="button"
-                  onClick={() => {setIsTraiterAt(false); setIsEnAttente(true); setHasMoreCourriers?.(true); }}
-                  className={cn(
-                    "px-2.5 py-1 rounded-md text-xs font-medium transition-all flex items-center gap-1.5",
-                    isEnAttente === true && isTraiterAt === false 
-                      ? "bg-background text-foreground font-semibold shadow-sm border border-border/50"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  <Clock className="w-3.5 h-3.5" />
-                  En attente
-                </button>
               )}
 
             </div>
@@ -731,28 +732,27 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
                 {/* Note : Pour un alignement parfait, ajoutez 'w-24' au div parent du Badge dans votre code de ligne */}
 
-                <div className="flex-none w-24 text-center">
+              {/* Colonne Référence */}
+              <div className="flex-none w-24 text-center">
+                Référence
+              </div>
+              
+              </div>  {/* fin du div "flex items-center w-full min-w-0 gap-4" */}
 
-                  Référence
+              {/* Date */}
+              <div className="flex-none w-28 text-right">
+                Date{isRerchercheReferenceUnique ? ' de création' : ''}
+              </div>
 
-                </div>
+              {/* Libellé */}
+              <div className="flex-none w-28 text-right pl-2">
+                Libellé
+
 
                 
 
               </div>
-
-
-
-              {/* Colonne Date (Alignée sur w-24 tout à droite) */}
-
               
-
-              <div className="flex-none w-24 text-right">
-
-                  Date {isRerchercheReferenceUnique ? ' de création' : ''}
-
-              </div>
-
               
 
             </div>
@@ -1067,97 +1067,69 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
 
 
-                  {/* Date ET Actions au survol */}
-
-                  <div className="flex-none w-24 flex items-center justify-end relative h-8">
-
-                    {/* Date */}
-
-                    <span className={cn(
-
-                      "text-xs absolute right-0 group-hover:opacity-0 transition-opacity",
-
+                  {/* Date */}
+                <div className="flex-none w-28 flex items-center justify-end">
+                  <span
+                    className={cn(
+                      "text-xs transition-opacity group-hover:opacity-0",
                       isLu ? "font-normal text-muted-foreground" : "font-bold text-foreground"
+                    )}
+                  >
+                    {formatDateTime(
+                      isRerchercheReferenceUnique
+                        ? (courrier.createdAt || new Date().toISOString())
+                        : (courrier.dateMessage || courrier.createdAt || new Date().toISOString())
+                    )}
+                  </span>
+                </div>
 
-                    )}>
+                {/* Libellé + actions au survol */}
+                <div className="flex-none w-28 relative flex items-center justify-end h-8 pl-2">
+                  <span
+                    className={cn(
+                      "text-xs truncate transition-opacity group-hover:opacity-0",
+                      isLu ? "font-normal text-muted-foreground" : "font-bold text-foreground"
+                    )}
+                    title={courrier.libelle || ''}
+                  >
+                    {courrier.libelle || ''}
+                  </span>
 
-                      {formatDateTime(
+                  {/* Actions au survol */}
+                  <div className="absolute right-0 opacity-0 group-hover:opacity-100 flex items-center gap-1 transition-opacity">
+                    {isRerchercheReferenceUnique && isAdmin && (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        title="Supprimer"
+                        className="h-8 w-8 rounded-full text-destructive hover:text-destructive hover:bg-destructive/10"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          if (courrier.id) {
+                            handleDelete(courrier.id, courrier.object || 'ce courrier')
+                          }
+                        }}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    )}
 
-                        isRerchercheReferenceUnique
-
-                          ? (courrier.createdAt || new Date().toISOString())
-
-                          : (courrier.dateMessage || courrier.createdAt || new Date().toISOString())
-
-                      )}
-
-                    </span>
-
-
-
-                    {/* Actions au survol */}
-
-                    <div className="absolute right-0 opacity-0 group-hover:opacity-100 flex items-center gap-1 transition-opacity">
-
-                      {isRerchercheReferenceUnique && isAdmin &&
-                        <Button
-
-                          variant="ghost"
-
-                          size="icon"
-
-                          title="Supprimer"
-
-                          className="h-8 w-8 rounded-full text-destructive hover:text-destructive hover:bg-destructive/10"
-
-                          onClick={(e) => {
-
-                            e.stopPropagation()
-
-                            if (courrier.id) {
-                              handleDelete(courrier.id, courrier.object || 'ce courrier')
-                            }
-
-                          }}
-
-                        >
-
-                          <Trash2 className="w-4 h-4" />
-
-                        </Button>
-                      }
-
-                      {isUpdate && (
-
-                        <Button
-
-                          variant="ghost"
-
-                          size="icon"
-
-                          title="Modifier"
-
-                          className="h-8 w-8 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted"
-
-                          onClick={(e) => {
-
-                            e.stopPropagation()
-
-                            onEdit?.(courrier)
-
-                          }}
-
-                        >
-
-                          <Pencil className="w-4 h-4" />
-
-                        </Button>
-
-                      )}
-
-                    </div>
-
+                    {isUpdate && (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        title="Modifier"
+                        className="h-8 w-8 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          onEdit?.(courrier)
+                        }}
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </Button>
+                    )}
                   </div>
+                </div>
 
 
 

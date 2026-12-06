@@ -358,6 +358,7 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
               >
                 <option value="">Tous les statuts</option>
                 <option value="en_cours">En cours</option>
+                <option value="attente">En attente</option>
                 <option value="finalise">Clôturé</option>
               </select>
             </div>

@@ -106,12 +106,6 @@ export default function LibellesPage() {
           )}
         </div>
       </div>
-
-      <div className="mt-12 text-center">
-        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">
-          Mesupres / Rapport d&apos;Activités &copy; 2026
-        </p>
-      </div>
     </div>
   );
 }

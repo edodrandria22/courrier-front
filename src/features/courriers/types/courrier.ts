@@ -110,6 +110,7 @@ export interface Statistique {
     traite?: number;
     lu?: number;
     nonLu: number;
+    attente: number;
     
 }
 export interface Entites{

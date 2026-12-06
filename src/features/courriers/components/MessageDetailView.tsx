@@ -330,27 +330,6 @@ export const MessageDetailView = ({ courrier, message, messages, currentUserId, 
           
           {canTransfer && isLastMessage(message) && !courrier.cloturePar && message.isReadAt && (
             <>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setAttenteDialogOpen(true)}
-                disabled={loadingAttente}
-                className={cn(
-                  "text-xs gap-1.5",
-                  isEnAttente
-                    ? "border-amber-500/40 text-amber-600 hover:bg-amber-500/10 dark:text-amber-400"
-                    : "border-slate-400/30 text-slate-600 hover:bg-slate-500/10 dark:text-slate-400"
-                )}
-              >
-                {loadingAttente ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : isEnAttente ? (
-                  <Play className="w-3.5 h-3.5" />
-                ) : (
-                  <Pause className="w-3.5 h-3.5" />
-                )}
-                {isEnAttente ? 'Annuler attente' : 'Mettre en attente'}
-              </Button>
               {!isEnAttente && (
                 <>
                   <TransfererDialog messageId={message.id} onSuccess={onSuccessTransfere} />
@@ -375,6 +354,27 @@ export const MessageDetailView = ({ courrier, message, messages, currentUserId, 
                   </Button>
                 </>
               )}
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setAttenteDialogOpen(true)}
+                disabled={loadingAttente}
+                className={cn(
+                  "text-xs gap-1.5",
+                  isEnAttente
+                    ? "border-amber-500/40 text-amber-600 hover:bg-amber-500/10 dark:text-amber-400"
+                    : "border-slate-400/30 text-slate-600 hover:bg-slate-500/10 dark:text-slate-400"
+                )}
+              >
+                {loadingAttente ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : isEnAttente ? (
+                  <Play className="w-3.5 h-3.5" />
+                ) : (
+                  <Pause className="w-3.5 h-3.5" />
+                )}
+                {isEnAttente ? 'Annuler attente' : 'Mettre en attente'}
+              </Button>
               <ConfirmDialog
                   open={!!userToDelete}
                   title="Cloturation du courrier"
