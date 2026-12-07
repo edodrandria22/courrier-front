@@ -313,7 +313,11 @@ const handleAttenteChange = useCallback((isAttenteAt: string | null) => {
     ? { ...prev, courrier: { ...prev.courrier, isAttenteAt } }
     : prev
   )
-}, [setCourriers, setMessages]);
+  // Désactiver le filtre isEnAttente pour que le courrier reste visible après le changement
+  if (isEnAttente !== null) {
+    setIsEnAttente(null)
+  }
+}, [setCourriers, setMessages, isEnAttente, setIsEnAttente]);
 
 // 2. Ajouter "async" devant les paramètres de la fonction
 // const handleCloturer = useCallback(async (id: number) => {
