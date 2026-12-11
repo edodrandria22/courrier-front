@@ -148,13 +148,15 @@ export default function Home() {
           </div>
         </Link> */}
           <div className="relative w-20 h-20">
-            <Image
-              src={logoSrc}
-              alt={`Logo ${APP_CONFIG.title.gradient}`}
-              fill
-              className="object-contain object-left"
-              priority
-            />
+            <div className="relative w-20 h-20">
+              <Image
+                src={logoSrc}
+                alt="MESUPRES"
+                fill
+                className="object-contain object-left"
+                priority
+              />
+            </div>
           </div>
 
         <div className="flex items-center gap-4 ml-auto">
