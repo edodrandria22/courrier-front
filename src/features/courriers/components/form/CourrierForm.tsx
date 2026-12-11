@@ -228,8 +228,9 @@ export const CourrierForm = ({ onSuccess, courrier, onClose }: Props) => {
             )}
           </div>
           
-          <label className="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-muted/50 border border-transparent hover:border-border transition-colors">
+          <label htmlFor="isConfidentiel" className="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-muted/50 border border-transparent hover:border-border transition-colors">
             <input 
+              id="isConfidentiel"
               type="checkbox" 
               name="isConfidentiel"
               checked={formData.isConfidentiel}
@@ -257,8 +258,9 @@ export const CourrierForm = ({ onSuccess, courrier, onClose }: Props) => {
           
           {!courrier && (
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-foreground">Numero d'arrivée</label>
+              <label htmlFor="numero" className="text-sm font-semibold text-foreground">Numero d'arrivée</label>
               <Input
+                id="numero"
                 type= "number"
                 name="numero"
                 value={formData.numero}
@@ -270,8 +272,9 @@ export const CourrierForm = ({ onSuccess, courrier, onClose }: Props) => {
             </div>
           )}
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-foreground">Objet</label>
+            <label htmlFor="object" className="text-sm font-semibold text-foreground">Objet</label>
             <Input
+              id="object"
               name="object"
               value={formData.object}
               onChange={handleInputChange}
@@ -283,8 +286,9 @@ export const CourrierForm = ({ onSuccess, courrier, onClose }: Props) => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-foreground">Description</label>
+            <label htmlFor="description" className="text-sm font-semibold text-foreground">Description</label>
             <Textarea
+              id="description"
               name="description"
               value={formData.description}
               onChange={handleInputChange}
@@ -298,8 +302,9 @@ export const CourrierForm = ({ onSuccess, courrier, onClose }: Props) => {
         { !courrier && (
           <div className="space-y-4 pt-4">
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-foreground">Observation</label>
+              <label htmlFor="observation" className="text-sm font-semibold text-foreground">Observation</label>
               <Textarea
+                id="observation"
                 name="observation"
                 value={formData.observation}
                 onChange={handleInputChange}
@@ -396,8 +401,9 @@ export const CourrierForm = ({ onSuccess, courrier, onClose }: Props) => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-foreground">Entité</label>
+                  <label htmlFor={`entite-${index}`} className="text-sm font-semibold text-foreground">Entité</label>
                   <select
+                    id={`entite-${index}`}
                     value={personne.entiteId || ''}
                     onChange={(e) => handlePersonneChange(index, 'entiteId', e.target.value)}
                     required
@@ -417,10 +423,11 @@ export const CourrierForm = ({ onSuccess, courrier, onClose }: Props) => {
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold flex items-center gap-2 text-foreground">
+                  <label htmlFor={`name-${index}`} className="text-sm font-semibold flex items-center gap-2 text-foreground">
                     <User className="w-3 h-3" /> Nom
                   </label>
-                  <Input
+                  <Input 
+                    id={`name-${index}`}
                     value={personne.name || ''}
                     onChange={(e) => handlePersonneChange(index, 'name', e.target.value)}
                     placeholder="Nom du correspondant (optionnel)"
@@ -429,8 +436,9 @@ export const CourrierForm = ({ onSuccess, courrier, onClose }: Props) => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-foreground">Prénom</label>
+                  <label htmlFor={`prenom-${index}`} className="text-sm font-semibold text-foreground">Prénom</label>
                   <Input
+                    id={`prenom-${index}`}
                     value={personne.prenom || ''}
                     onChange={(e) => handlePersonneChange(index, 'prenom', e.target.value)}
                     placeholder="Prénom (optionnel)"
@@ -439,8 +447,9 @@ export const CourrierForm = ({ onSuccess, courrier, onClose }: Props) => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-foreground">Matricule</label>
+                  <label htmlFor={`matricule-${index}`} className="text-sm font-semibold text-foreground">Matricule</label>
                   <Input
+                    id={`matricule-${index}`}
                     type="number"
                     value={personne.matricule || ''}
                     onChange={(e) => handlePersonneChange(index, 'matricule', e.target.value)}
@@ -450,16 +459,18 @@ export const CourrierForm = ({ onSuccess, courrier, onClose }: Props) => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-foreground">Employeur</label>
+                  <label htmlFor={`employeur-${index}`} className="text-sm font-semibold text-foreground">Employeur</label>
                   <EmployeurSelect 
+                    id={`employeur-${index}`}
                     value={personne.employeurId || ''}
                     onChange={(valeur) => handlePersonneChange(index, 'employeurId', valeur)}
                     disabled={isFieldDisabled}
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-foreground">Email</label>
+                  <label htmlFor={`email-${index}`} className="text-sm font-semibold text-foreground">Email</label>
                   <Input
+                    id={`email-${index}`}
                     type="email"
                     value={personne.email || ''}
                     onChange={(e) => handlePersonneChange(index, 'email', e.target.value)}
@@ -469,8 +480,9 @@ export const CourrierForm = ({ onSuccess, courrier, onClose }: Props) => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-foreground">Téléphone</label>
+                  <label htmlFor={`telephone-${index}`} className="text-sm font-semibold text-foreground">Téléphone</label>
                   <Input
+                    id={`telephone-${index}`}
                     value={personne.telephone || ''}
                     onChange={(e) => handlePersonneChange(index, 'telephone', e.target.value)}
                     placeholder="Téléphone (optionnel)"

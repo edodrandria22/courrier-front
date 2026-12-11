@@ -173,86 +173,87 @@ export default function Home() {
           </Link>
         </div>
       </nav>
-
-      {/* --- HERO SECTION --- */}
-      <section className="px-6 py-24 text-center max-w-5xl mx-auto relative overflow-hidden border-2 border-primary/20 rounded-3xl bg-gradient-to-br from-card via-card/80 to-primary/5 backdrop-blur-md shadow-2xl shadow-primary/10">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full -z-10" />
-        
-        {/* Icônes décoratives pour la gestion de courrier */}
-        <FileText className="absolute top-8 left-8 w-10 h-10 text-primary/15 -rotate-12" />
-        <Archive className="absolute top-8 right-8 w-10 h-10 text-primary/15 rotate-12" />
-        <Send className="absolute bottom-8 left-8 w-10 h-10 text-primary/15 rotate-12" />
-        <Inbox className="absolute bottom-8 right-8 w-10 h-10 text-primary/15 -rotate-12" />
-        <Mail className="absolute top-1/2 left-4 w-8 h-8 text-primary/10 -rotate-6" />
-        <Clock className="absolute top-1/2 right-4 w-8 h-8 text-primary/10 rotate-6" />
-        
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold mb-8 animate-pulse">
-          <ShieldCheck className="w-3 h-3" />
-          {APP_CONFIG.badge}
-        </div>
-
-        <h1 className="text-5xl md:text-7xl font-extrabold text-foreground mb-8 leading-[1.1] tracking-tighter">
-          <span className="text-red-600">{APP_CONFIG.title.depart}</span>
-          {APP_CONFIG.title.normal} <br />
-        </h1>
-        
-        <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed font-light">
-          {APP_CONFIG.description}
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          {/* <Link href={APP_CONFIG.paths.login}>
-            <button
-              style={BUTTON_STYLES.heroPrimary}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'scale(1.05)'
-                e.currentTarget.style.boxShadow = '0 20px 25px -5px rgba(30, 58, 138, 0.4), 0 10px 10px -5px rgba(30, 58, 138, 0.3)'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'scale(1)'
-                e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(30, 64, 175, 0.4), 0 4px 6px -2px rgba(30, 64, 175, 0.2)'
-              }}
-            >
-              Commencer maintenant
-              <ArrowRight className="w-5 h-5 transition-transform" />
-            </button>
-          </Link> */}
-
-          <Link href={APP_CONFIG.paths.suivi} className="w-full sm:w-auto">
-            <button
-              style={BUTTON_STYLES.heroSecondary}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'scale(1.05)'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'scale(1)'
-              }}
-            >
-              <Search className="w-5 h-5 text-muted-foreground" />
-              Suivre un courrier
-            </button>
-          </Link>
-        </div>
-      </section>
-
-      {/* --- FEATURES SECTION --- */}
-      <section className="px-6 py-24 bg-card/30 border-y border-border relative">
-        <div className="max-w-6xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-16 italic">
-            Fonctionnalités Principales
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mx-auto max-w-6xl">
-            {FEATURES_DATA.map((feature, index) => (
-              <FeatureCard 
-                key={index}
-                icon={<feature.icon className={`w-8 h-8 ${feature.color}`} />}
-                title={feature.title}
-                description={feature.description}
-              />
-            ))}
+      <main>
+        {/* --- HERO SECTION --- */}
+        <section className="px-6 py-24 text-center max-w-5xl mx-auto relative overflow-hidden border-2 border-primary/20 rounded-3xl bg-gradient-to-br from-card via-card/80 to-primary/5 backdrop-blur-md shadow-2xl shadow-primary/10">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full -z-10" />
+          
+          {/* Icônes décoratives pour la gestion de courrier */}
+          <FileText className="absolute top-8 left-8 w-10 h-10 text-primary/15 -rotate-12" />
+          <Archive className="absolute top-8 right-8 w-10 h-10 text-primary/15 rotate-12" />
+          <Send className="absolute bottom-8 left-8 w-10 h-10 text-primary/15 rotate-12" />
+          <Inbox className="absolute bottom-8 right-8 w-10 h-10 text-primary/15 -rotate-12" />
+          <Mail className="absolute top-1/2 left-4 w-8 h-8 text-primary/10 -rotate-6" />
+          <Clock className="absolute top-1/2 right-4 w-8 h-8 text-primary/10 rotate-6" />
+          
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold mb-8 animate-pulse">
+            <ShieldCheck className="w-3 h-3" />
+            {APP_CONFIG.badge}
           </div>
-        </div>
-      </section>
+
+          <h1 className="text-5xl md:text-7xl font-extrabold text-foreground mb-8 leading-[1.1] tracking-tighter">
+            <span className="text-red-600">{APP_CONFIG.title.depart}</span>
+            {APP_CONFIG.title.normal} <br />
+          </h1>
+          
+          <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed font-light">
+            {APP_CONFIG.description}
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            {/* <Link href={APP_CONFIG.paths.login}>
+              <button
+                style={BUTTON_STYLES.heroPrimary}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'scale(1.05)'
+                  e.currentTarget.style.boxShadow = '0 20px 25px -5px rgba(30, 58, 138, 0.4), 0 10px 10px -5px rgba(30, 58, 138, 0.3)'
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'scale(1)'
+                  e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(30, 64, 175, 0.4), 0 4px 6px -2px rgba(30, 64, 175, 0.2)'
+                }}
+              >
+                Commencer maintenant
+                <ArrowRight className="w-5 h-5 transition-transform" />
+              </button>
+            </Link> */}
+
+            <Link href={APP_CONFIG.paths.suivi} className="w-full sm:w-auto">
+              <button
+                style={BUTTON_STYLES.heroSecondary}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'scale(1.05)'
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'scale(1)'
+                }}
+              >
+                <Search className="w-5 h-5 text-muted-foreground" />
+                Suivre un courrier
+              </button>
+            </Link>
+          </div>
+        </section>
+
+        {/* --- FEATURES SECTION --- */}
+        <section className="px-6 py-24 bg-card/30 border-y border-border relative">
+          <div className="max-w-6xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-16 italic">
+              Fonctionnalités Principales
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mx-auto max-w-6xl">
+              {FEATURES_DATA.map((feature, index) => (
+                <FeatureCard 
+                  key={index}
+                  icon={<feature.icon className={`w-8 h-8 ${feature.color}`} />}
+                  title={feature.title}
+                  description={feature.description}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
 
       {/* --- FOOTER --- */}
       <footer className="border-t border-border bg-card/40 px-6 py-6">

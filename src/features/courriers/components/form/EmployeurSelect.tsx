@@ -11,9 +11,10 @@ interface EmployeurSelectProps {
   onChange: (value: string) => void;
   disabled?: boolean;
   isRecherche?: boolean;
+  id?: string;
 }
 
-const EmployeurSelect = ({ value, onChange, disabled, isRecherche = false }: EmployeurSelectProps) => {
+const EmployeurSelect = ({ value, onChange, disabled, isRecherche = false ,id }: EmployeurSelectProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -90,6 +91,7 @@ const EmployeurSelect = ({ value, onChange, disabled, isRecherche = false }: Emp
           
           <div className="border-b border-border p-2">
             <input
+              id={id}
               type="text"
               placeholder="Rechercher un employeur..."
               value={searchTerm}

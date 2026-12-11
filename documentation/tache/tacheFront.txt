@@ -227,3 +227,9 @@ GET http://localhost:3000/api/notifications/subscribe 404 (Not Found)
     --creer service pour supprimer une message -- ok -- 15 mn 
     --modifier la page liste des courrier pour supprimer si l'utilisateur est admin -- ok -- 30 mn
     --modifier la page liste message pour supprimer le message si admin -- ok -- 30mn
+11/12/2026
+    --modifier la performance de la site -- a faire -- 180 mn
+        --page d'accueil -- ok -- 20 mn
+        --suivie de courrier -- ok -- 20 mn
+        --contact -- ok -- 20mn
+        --login -- a faire -- 20 mn

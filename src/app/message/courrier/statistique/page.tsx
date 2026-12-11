@@ -50,8 +50,9 @@ export default function StatistiquePage() {
       {/* Zone des filtres (Toujours visible) */}
       <div className="flex gap-4 mb-8 items-end">
         <div>
-          <label className="block text-sm font-medium mb-1">Date début</label>
+          <label htmlFor="date-debut" className="block text-sm font-medium mb-1">Date début</label>
           <input 
+            id="date-debut"
             type="date" 
             value={dateDebut} 
             onChange={(e) => setDateDebut(e.target.value)}
@@ -59,8 +60,9 @@ export default function StatistiquePage() {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1">Date fin</label>
+          <label htmlFor="date-fin" className="block text-sm font-medium mb-1">Date fin</label>
           <input 
+            id="date-fin"
             type="date" 
             value={dateFin} 
             onChange={(e) => setDateFin(e.target.value)}

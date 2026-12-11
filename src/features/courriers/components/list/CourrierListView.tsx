@@ -500,7 +500,7 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
                   )}
                 >
                   <Clock className="w-3.5 h-3.5" />
-                  En attente {nbAttente !== undefined && nbAttente > 0 && <span className="text-orange-600 dark:text-orange-400">({nbAttente})</span>}
+                  En attente {nbAttente !== undefined && nbAttente > 0 && <span className="text-orange-700 dark:text-orange-400">({nbAttente})</span>}
                 </button>
               )}
 
@@ -526,7 +526,7 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
                 <Square className="w-3.5 h-3.5" />
 
-                Non traiter {nbNonTraite !== undefined && nbNonTraite > 0 && <span className="text-red-600 dark:text-red-400">({nbNonTraite})</span>}
+                  Non traiter {nbNonTraite !== undefined && nbNonTraite > 0 && <span className="text-red-700 dark:text-red-400">({nbNonTraite})</span>}
 
               </button>
 
@@ -554,7 +554,7 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
                   <Package className="w-3.5 h-3.5" />
 
-                  En route {nbIsRecu !== undefined && nbIsRecu > 0 && <span className="text-red-600 dark:text-red-400">({nbIsRecu})</span>}
+                  En route {nbIsRecu !== undefined && nbIsRecu > 0 && <span className="text-red-700 dark:text-red-400">({nbIsRecu})</span>}
 
                 </button>
 
@@ -945,7 +945,7 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
                         {isConfidentiel && (
 
-                          <Lock className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                          <Lock className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
 
                         )}
 
@@ -953,36 +953,24 @@ export const CourrierListView = ({ courriers, loading, error, onSelect,  onEdit,
 
                         {courrier.isAttenteAt && (
 
-                          <Pause className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                          <Pause className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
 
                         )}
 
 
 
                         <span
-
                           className={cn(
-
                             "truncate",
-
                             isConfidentiel
-
-                              ? "text-amber-600 font-semibold"
-
+                              ? "text-amber-700 dark:text-amber-400 font-semibold"
                               : isLu
-
                               ? "font-normal"
-
                               : "font-semibold"
-
                           )}
-
                         >
-
                           {courrier.object}
-
                         </span>
-
 
 
                         {/* <span className="text-muted-foreground shrink-0">

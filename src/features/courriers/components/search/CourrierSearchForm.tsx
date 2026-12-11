@@ -152,8 +152,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4 bg-muted/30 rounded-lg border border-border/50">
           <div>
-            <label className="block text-xs font-medium mb-1.5 text-foreground">Référence</label>
+            <label htmlFor="search-reference" className="block text-xs font-medium mb-1.5 text-foreground">Référence</label>
             <input
+              id="search-reference"
               type="text"
               value={criteria.reference}
               onChange={(e) => handleInputChange('reference', e.target.value)}
@@ -163,8 +164,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
           </div>
 
           <div>
-            <label className="block text-xs font-medium mb-1.5 text-foreground">Objet</label>
+            <label htmlFor="search-object" className="block text-xs font-medium mb-1.5 text-foreground">Objet</label>
             <input
+              id="search-object"
               type="text"
               value={criteria.object}
               onChange={(e) => handleInputChange('object', e.target.value)}
@@ -173,8 +175,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium mb-1.5 text-foreground">Description</label>
+            <label htmlFor="search-description" className="block text-xs font-medium mb-1.5 text-foreground">Description</label>
             <input
+              id="search-description"
               type="text"
               value={criteria.description}
               onChange={(e) => handleInputChange('description', e.target.value)}
@@ -183,8 +186,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
             />
           </div>
           <div className="space-y-2">
-                  <label className="text-sm font-semibold text-foreground">Entité</label>
+                  <label htmlFor="search-entite" className="text-sm font-semibold text-foreground">Entité</label>
                   <select
+                    id="search-entite"
                     value={criteria.entiteId || ''}
                     onChange={(e) => handleInputChange('entiteId', e.target.value ? parseInt(e.target.value) : undefined)}
                     className="w-full px-3 py-2 text-sm bg-background border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50"
@@ -203,8 +207,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
                   </select>
           </div>
           <div>
-            <label className="block text-xs font-medium mb-1.5 text-foreground">Nom & prénom</label>
+            <label htmlFor="search-nom" className="block text-xs font-medium mb-1.5 text-foreground">Nom & prénom</label>
             <input
+              id="search-nom"
               type="text"
               value={criteria.nom}
               onChange={(e) => handleInputChange('nom', e.target.value)}
@@ -225,8 +230,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
           </div> */}
 
           <div>
-            <label className="block text-xs font-medium mb-1.5 text-foreground">Email</label>
+            <label htmlFor="search-email" className="block text-xs font-medium mb-1.5 text-foreground">Email</label>
             <input
+              id="search-email"
               type="email"
               value={criteria.email}
               onChange={(e) => handleInputChange('email', e.target.value)}
@@ -236,8 +242,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
           </div>
 
           <div>
-            <label className="block text-xs font-medium mb-1.5 text-foreground">Téléphone</label>
+            <label htmlFor="search-telephone" className="block text-xs font-medium mb-1.5 text-foreground">Téléphone</label>
             <input
+              id="search-telephone"
               type="tel"
               value={criteria.telephone}
               onChange={(e) => handleInputChange('telephone', e.target.value)}
@@ -247,8 +254,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
           </div>
           
           <div>
-            <label className="block text-xs font-medium mb-1.5 text-foreground">Bordereau d'envoi</label>
+            <label htmlFor="search-bordureau" className="block text-xs font-medium mb-1.5 text-foreground">Bordereau d'envoi</label>
             <input
+              id="search-bordureau"
               type="text"
               value={criteria.bordureau}
               onChange={(e) => handleInputChange('bordureau', e.target.value)}
@@ -258,8 +266,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
           </div>
 
           <div>
-            <label className="block text-xs font-medium mb-1.5 text-foreground">Matricule</label>
+            <label htmlFor="search-matricule" className="block text-xs font-medium mb-1.5 text-foreground">Matricule</label>
             <input
+              id="search-matricule"
               type="number"
               value={criteria.matricule || ''}
               onChange={(e) => handleInputChange('matricule', e.target.value ? parseInt(e.target.value) : undefined)}
@@ -269,8 +278,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
           </div>
 
           <div>
-            <label className="block text-xs font-medium mb-1.5 text-foreground">Employeur</label>
+            <label htmlFor="search-employeur" className="block text-xs font-medium mb-1.5 text-foreground">Employeur</label>
             <EmployeurSelect
+              id="search-employeur"
               value={criteria.employeur || ''}
               onChange={(value) => handleInputChange('employeur', value)}
               disabled={false}
@@ -278,8 +288,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium mb-1.5 text-foreground">Libellé</label>
+            <label htmlFor="search-libelle" className="block text-xs font-medium mb-1.5 text-foreground">Libellé</label>
             <select
+              id="search-libelle"
               value={criteria.libelleId || ''}
               onChange={(e) => handleInputChange('libelleId', e.target.value ? parseInt(e.target.value) : undefined)}
               className="w-full px-3 py-2 text-sm bg-background border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50"
@@ -320,8 +331,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
               />
             </div> */}
             <div>
-              <label className="block text-xs font-medium mb-1.5 text-foreground">N° Départ</label>
+              <label id="search-numeroExpediteur-label" className="block text-xs font-medium mb-1.5 text-foreground">N° Départ</label>
               <input
+                id="search-numeroExpediteur"
                 type="number"
                 value={criteria.numeroExpediteur || ''}
                 onChange={(e) => handleInputChange('numeroExpediteur', e.target.value ? parseInt(e.target.value) : undefined)}
@@ -330,8 +342,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium mb-1.5 text-foreground">N° Arrivée</label>
+              <label id="search-numeroDestinataire-label" className="block text-xs font-medium mb-1.5 text-foreground">N° Arrivée</label>
               <input
+                id="search-numeroDestinataire"
                 type="number"
                 value={criteria.numeroDestinataire || ''}
                 onChange={(e) => handleInputChange('numeroDestinataire', e.target.value ? parseInt(e.target.value) : undefined)}
@@ -350,8 +363,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 bg-muted/30 rounded-lg border border-border/50">
             <div>
-              <label className="block text-xs font-medium mb-1.5 text-foreground">Statut</label>
+              <label htmlFor="search-statut" className="block text-xs font-medium mb-1.5 text-foreground">Statut</label>
               <select
+                id="search-statut"
                 value={criteria.statut || ''}
                 onChange={(e) => handleInputChange('statut', e.target.value || undefined)}
                 className="w-full px-3 py-2 text-sm bg-background border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50"
@@ -364,8 +378,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
             </div>
 
             <div>
-              <label className="block text-xs font-medium mb-1.5 text-foreground">Confidentialité</label>
+              <label htmlFor="search-confidentialite" className="block text-xs font-medium mb-1.5 text-foreground">Confidentialité</label>
               <select
+                id="search-confidentialite"
                 value={criteria.isConfidentiel === undefined ? '' : String(criteria.isConfidentiel)}
                 onChange={(e) => {
                   const val = e.target.value;
@@ -394,8 +409,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
             <span className="text-xs font-medium text-muted-foreground block border-b pb-1">Date de création</span>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[11px] text-muted-foreground mb-1">Du</label>
+                <label htmlFor="search-dateDebut" className="block text-[11px] text-muted-foreground mb-1">Du</label>
                 <input
+                  id="search-dateDebut"
                   type="date"
                   value={criteria.dateDebut}
                   onChange={(e) => handleInputChange('dateDebut', e.target.value)}
@@ -403,8 +419,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-muted-foreground mb-1">Au</label>
+                <label htmlFor="search-dateFin" className="block text-[11px] text-muted-foreground mb-1">Au</label>
                 <input
+                  id="search-dateFin"
                   type="date"
                   value={criteria.dateFin}
                   onChange={(e) => handleInputChange('dateFin', e.target.value)}
@@ -419,8 +436,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
             <span className="text-xs font-medium text-muted-foreground block border-b pb-1">Date de départ</span>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[11px] text-muted-foreground mb-1">Du</label>
+                <label htmlFor="search-dateMessageDebut" className="block text-[11px] text-muted-foreground mb-1">Du</label>
                 <input
+                  id="search-dateMessageDebut"
                   type="date"
                   value={criteria.dateMessageDebut}
                   onChange={(e) => handleInputChange('dateMessageDebut', e.target.value)}
@@ -428,8 +446,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-muted-foreground mb-1">Au</label>
+                <label htmlFor="search-dateMessageFin" className="block text-[11px] text-muted-foreground mb-1">Au</label>
                 <input
+                  id="search-dateMessageFin"
                   type="date"
                   value={criteria.dateMessageFin}
                   onChange={(e) => handleInputChange('dateMessageFin', e.target.value)}
@@ -444,8 +463,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
             <span className="text-xs font-medium text-muted-foreground block border-b pb-1">Date d'arrivée</span>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[11px] text-muted-foreground mb-1">Du</label>
+                <label htmlFor="search-dateReceptionDebut" className="block text-[11px] text-muted-foreground mb-1">Du</label>
                 <input
+                  id="search-dateReceptionDebut"
                   type="date"
                   value={criteria.dateReceptionDebut}
                   onChange={(e) => handleInputChange('dateReceptionDebut', e.target.value)}
@@ -453,8 +473,9 @@ const DEFAULT_CRITERIA: CourrierSearchCriteria = {
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-muted-foreground mb-1">Au</label>
+                <label htmlFor="search-dateReceptionFin" className="block text-[11px] text-muted-foreground mb-1">Au</label>
                 <input
+                  id="search-dateReceptionFin"
                   type="date"
                   value={criteria.dateReceptionFin}
                   onChange={(e) => handleInputChange('dateReceptionFin', e.target.value)}

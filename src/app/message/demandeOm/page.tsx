@@ -192,8 +192,11 @@ export default function CourrierValidationsPage() {
                     </h1>
                 </div>
                 <div className="flex items-center gap-3">
-                    <label className="text-sm font-medium text-foreground">Statut :</label>
+                    <label htmlFor="status-filter" className="text-sm font-medium text-foreground">
+                        Statut :
+                    </label>
                     <select
+                        id="status-filter"
                         value={statusFilter}
                         onChange={(e) => handleStatusFilterChange(e.target.value)}
                         className="px-3 py-2 text-sm bg-background border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50"

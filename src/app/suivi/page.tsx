@@ -30,19 +30,19 @@ export default function TrackingPage() {
 
   return (
     
-    <div className="relative min-h-[90vh] flex flex-col items-center justify-center px-4 py-12 overflow-hidden selection:bg-primary/30">
-      <Link 
-                href="/"
-                className="fixed top-6 left-6 inline-flex items-center gap-2 px-4 py-2 rounded-md transition-all duration-200 text-sm font-medium whitespace-nowrap z-50 hover:bg-accent hover:text-accent-foreground"
-                style={{
-                    backgroundColor: 'transparent',
-                    border: '1px solid transparent',
-                    fontWeight: '500',
-                    minWidth: 'auto'
-                }}
-            >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Retour à l'accueil</span>
+    <main className="relative min-h-[90vh] flex flex-col items-center justify-center px-4 py-12 overflow-hidden selection:bg-primary/30">
+      <Link
+        href="/"
+        className="fixed top-6 left-6 inline-flex items-center gap-2 px-4 py-2 rounded-md transition-all duration-200 text-sm font-medium whitespace-nowrap z-50 hover:bg-accent hover:text-accent-foreground"
+        style={{
+          backgroundColor: 'transparent',
+          border: '1px solid transparent',
+          fontWeight: '500',
+          minWidth: 'auto',
+        }}
+      >
+        <ArrowLeft className="w-4 h-4" />
+        <span>Retour à l'accueil</span>
       </Link>
       {/* Background Animated Halo */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 blur-[120px] rounded-full -z-10 animate-[pulse_8s_ease-in-out_infinite]" />
@@ -70,7 +70,7 @@ export default function TrackingPage() {
               <h1 className="text-3xl font-black tracking-tighter text-foreground italic">
                 e- <span className="text-primary not-italic tracking-normal">COURRIER</span>
               </h1>
-              <p className="text-[12px] text-muted-foreground/80 font-semibold leading-relaxed max-w-[280px] mx-auto uppercase tracking-widest">
+              <p className="text-[12px] text-foreground/75 font-semibold leading-relaxed max-w-[280px] mx-auto uppercase tracking-widest">
                 Suivre votre courrier en ligne.
               </p>
             </div>
@@ -176,6 +176,6 @@ export default function TrackingPage() {
         
         
       </div>
-    </div>
+    </main>
   );
 }

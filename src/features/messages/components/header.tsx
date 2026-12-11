@@ -57,8 +57,14 @@ export default function Header({user,loading ,onMenuToggle, showMenu }: HeaderPr
       </div>
       <div className="flex items-center gap-2">
         {showMenu && (
-          <Button variant="ghost" size="icon" onClick={onMenuToggle} className="h-9 w-9">
-            <Menu className="w-5 h-5" />
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={onMenuToggle}
+            aria-label="Ouvrir le menu de navigation"
+            className="h-9 w-9"
+          >
+            <Menu className="w-5 h-5" aria-hidden="true" />
           </Button>
         )}
       </div>
@@ -66,8 +72,13 @@ export default function Header({user,loading ,onMenuToggle, showMenu }: HeaderPr
       <div className="flex items-center gap-2">
         {/* Theme Picker */}
         <ThemePicker>
-          <Button variant="ghost" size="icon" className="h-9 w-9 text-muted-foreground hover:text-foreground">
-            <Palette className="w-4 h-4" />
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Choisir le thème"
+            className="h-9 w-9 text-muted-foreground hover:text-foreground"
+          >
+            <Palette className="w-4 h-4" aria-hidden="true" />
           </Button>
         </ThemePicker>
 
@@ -83,7 +94,7 @@ export default function Header({user,loading ,onMenuToggle, showMenu }: HeaderPr
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="bg-blue-500 text-white font-semibold h-full w-full flex items-center justify-center text-sm">
+                  <div className="bg-blue-700 text-white font-semibold h-full w-full flex items-center justify-center text-sm">
                     {initials}
                   </div>
                 )}
