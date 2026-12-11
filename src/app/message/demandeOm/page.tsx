@@ -136,6 +136,22 @@ export default function CourrierValidationsPage() {
             }
         } 
     };
+    const deleteCourrierValidation = async (id: number) => {
+        try {
+            await courrierValidationService.deleteCourrierValidation(id);
+            setCourriers((prev) =>
+                prev.filter((c) => c.id !== id)
+            );
+            toast.success("Courrier de validation supprimé avec succès.");
+        } catch (error) {
+            if (error instanceof Error) {
+                toast.error(error.message);
+            } else {
+                toast.error("Une erreur inconnue est survenue.");
+            }
+        }
+    };
+
 
     const checkAuth = async () => {
         try {
@@ -198,6 +214,8 @@ export default function CourrierValidationsPage() {
                     onValidate={handleValidate}
                     onRemarque={handleRemarque}
                     isSupervisor={true}
+                    onDelete={deleteCourrierValidation}
+                    isAdmin={user.role === "Admin"}
                 />
         </div>
     );

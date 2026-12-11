@@ -169,6 +169,20 @@ export const courrierValidationService = {
       throw error;
     }
   },
+  deleteCourrierValidation: async (id: number): Promise<void> => {
+    try {
+      const fetchWithAuth = useFetchAuth();
+      const res = await fetchWithAuth(`/api/courriersValidations/${id}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) {
+        const json = await res.json();
+        throw new Error(json.error ?? json.message ?? 'Impossible de supprimer le courrier de validation');
+      }
+    } catch (error) {
+      throw error;
+    }
+  },
 
 
 };
