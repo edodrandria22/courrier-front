@@ -21,7 +21,7 @@ interface CourrierValidationListProps {
     onRemarque: (id: number, remarque: string) => void;
     isSupervisor?: boolean;
     isAdmin?: boolean;
-    onDelete: (id: number) => void;
+    onDelete?: (id: number) => void;
 }
 
 export const CourrierValidationList: React.FC<CourrierValidationListProps> = ({
@@ -51,7 +51,7 @@ export const CourrierValidationList: React.FC<CourrierValidationListProps> = ({
     if (courrierToDelete === null) return
         try {
             setIsLoadingDelete(true)
-            onDelete(courrierToDelete.id || 0)
+            onDelete?.(courrierToDelete.id || 0)
         } catch (error) {
             const message = error instanceof Error ? error.message : 'Erreur lors de la suppression du courrier'
             toast.error(message);

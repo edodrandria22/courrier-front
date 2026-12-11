@@ -33,6 +33,9 @@ export const metadata: Metadata = {
   title: 'e-Courrier MESUPRES',
   description: 'Plateforme de gestion de courrier sécurisée avec envoi de pièces jointes, dossiers personnalisés et notifications temps réel.',
   generator: 'edodrandria',
+  verification: {
+    google: '-qS3nddkHavmqbRTz9Ry6UwdOh1a5sz_avPIOBw4anA',
+  },
   // icons: {
   //   icon: [
   //     {
